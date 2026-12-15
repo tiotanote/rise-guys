@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://b5y381tep7af8"]
+
+[ext_resource type="Script" uid="uid://c6xk2uy0c06xd" path="res://cinematic 1.gd" id="1_cylie"]
+[ext_resource type="Texture2D" uid="uid://cfd3kcl4sx54m" path="res://images/cinematic bg.png" id="1_qulof"]
+[ext_resource type="FontFile" uid="uid://b5clmwnqwmlpv" path="res://fonts/TitanOne-Regular.ttf" id="4_883qk"]
+[ext_resource type="AudioStream" uid="uid://c0s7vevb1u2ns" path="res://RiseGuys_first_cinematic.mp3" id="4_b1bco"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8w0r3"]
+bg_color = Color(0, 0, 0, 0.4627451)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 1, 1, 1)
+corner_radius_top_left = 35
+corner_radius_top_right = 35
+
+[sub_resource type="Animation" id="Animation_883qk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_b1bco"]
+resource_name = "fade_in_cinematic"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kqd23"]
+_data = {
+&"RESET": SubResource("Animation_883qk"),
+&"fade_in_cinematic": SubResource("Animation_b1bco")
+}
+
+[node name="Control" type="Control" unique_id=334682409]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cylie")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=761425928]
+position = Vector2(581, 280)
+texture = ExtResource("1_qulof")
+
+[node name="CinematicArt" type="Sprite2D" parent="." unique_id=65811372]
+z_index = 1
+position = Vector2(578, 233.00006)
+scale = Vector2(0.365, 0.365)
+
+[node name="DialogueBox" type="PanelContainer" parent="." unique_id=1223285129]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -270.5
+offset_top = 117.0
+offset_right = 270.5
+offset_bottom = 242.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8w0r3")
+
+[node name="MarginContainer" type="MarginContainer" parent="DialogueBox" unique_id=1329007107]
+layout_mode = 2
+
+[node name="DialogueText" type="RichTextLabel" parent="DialogueBox/MarginContainer" unique_id=1230539443]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(1, 0, 0.47058824, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/normal_font = ExtResource("4_883qk")
+fit_content = true
+scroll_active = false
+autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cinematic1" type="AudioStreamPlayer" parent="." unique_id=217108519]
+stream = ExtResource("4_b1bco")
+autoplay = true
+parameters/looping = true
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1594292109]
+z_index = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ColorRect" unique_id=246420998]
+libraries/ = SubResource("AnimationLibrary_kqd23")

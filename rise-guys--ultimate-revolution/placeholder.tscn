@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://d03kyrkxspk84"]
+
+[ext_resource type="PackedScene" uid="uid://dujflvv3n6wdj" path="res://ground placeholder.tscn" id="1_c3teg"]
+[ext_resource type="PackedScene" uid="uid://p51dklqed27c" path="res://player.tscn" id="2_820nf"]
+
+[node name="Node2D" type="Node2D" unique_id=1097818943]
+
+[node name="StaticBody2D" parent="." unique_id=16098124 instance=ExtResource("1_c3teg")]
+position = Vector2(555, 498)
+scale = Vector2(40.990204, 1.2377287)
+
+[node name="StaticBody2D2" parent="." unique_id=370141696 instance=ExtResource("1_c3teg")]
+position = Vector2(772, 415)
+scale = Vector2(0.8001299, 0.7943995)
+
+[node name="CharacterBody2D" parent="." unique_id=391220255 instance=ExtResource("2_820nf")]
+position = Vector2(195, 338)
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1865568870]
+position_smoothing_enabled = true
